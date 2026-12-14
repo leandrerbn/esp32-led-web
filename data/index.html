@@ -2,14 +2,36 @@
 <html lang="fr">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ESP32 LED</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
-    <h1>LED</h1>
-
-
+    <div class="card">
+        <div class="badge">
+            <span class="dot"></span>
+            <span>Module ESP32 • GPIO 23</span>
+        </div>
+        <h1>Contrôle de LED</h1>
+        <p class="subtitle">Interface de pilotage et diagnostic visuel</p>
+        <div class="led">
+            <svg viewBox="0 0 100 150" width="100" height="150">
+                <path class="dome" d="M20 100 V45 A30 30 0 0 1 80 45 V100 Z"/>
+                <rect class="base" x="12" y="98" width="76" height="10" rx="3"/>
+                <rect class="leg" x="38" y="108" width="4" height="36"/>
+                <rect class="leg" x="58" y="108" width="4" height="30"/>
+                <path class="reflet" d="M30 40 Q32 28 42 24"/>
+            </svg>
+        </div>
+        <div class="status">
+            <span class="dot"></span>
+            <span>État : <span id="state">?</span></span>
+        </div>
+        <div class="actions">
+            <button id="btn-on" type="button">ON</button>
+            <button id="btn-off" type="button">OFF</button>
+        </div>
+    </div>
 </body>
 </html>

@@ -47,8 +47,8 @@ void setup() {
   });
 
   // Handle action
-  server.on("/ledon", HTTP_POST, []() { digitalWrite(ledPin, HIGH); server.send(200, "text/plain", "ON"); });
-  server.on("/ledoff", HTTP_POST, []() { digitalWrite(ledPin, LOW); server.send(200, "text/plain", "OFF"); });
+  server.on("/ledon", HTTP_POST, []() { digitalWrite(ledPin, HIGH); server.send(204); });
+  server.on("/ledoff", HTTP_POST, []() { digitalWrite(ledPin, LOW); server.send(204); });
   server.on("/state", HTTP_GET, []() { server.send(200, "text/plain", digitalRead(ledPin) ? "ON" : "OFF"); });
 
   // Start the server
